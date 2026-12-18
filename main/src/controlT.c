@@ -1066,7 +1066,7 @@ bool runDrink(const Recipe *myRecipe, uint8_t *dataBytes,
         }
     }
 
-    *boilerPulse = 1;
+    *boilerPulse = 0; //1
 
 
     if(runIt){
@@ -1101,10 +1101,10 @@ bool runDrink(const Recipe *myRecipe, uint8_t *dataBytes,
                         vTaskDelay(pdMS_TO_TICKS(1000));
                     }
 
-                    if(*boilerPulse == 1){
-                        *boilerPulse = 0;
-                        doBoilerPulse(dataBytes, refTemp);
-                    }
+                    //if(*boilerPulse == 1){
+                    //    *boilerPulse = 0;
+                    //    doBoilerPulse(dataBytes, refTemp);
+                    //}
 
 
                     injecBrewerWater(dataBytes, myRecipe->modulesArray[i].pulses);
@@ -1116,10 +1116,10 @@ bool runDrink(const Recipe *myRecipe, uint8_t *dataBytes,
                 case COFFEE_PRE_M:
                     vTaskDelay(pdMS_TO_TICKS(2000));
 
-                    if(*boilerPulse == 1){
-                        *boilerPulse = 0;
-                        doBoilerPulse(dataBytes, refTemp);
-                    }
+                    //if(*boilerPulse == 1){
+                    //    *boilerPulse = 0;
+                    //    doBoilerPulse(dataBytes, refTemp);
+                    //}
 
 
                     injecBrewerWater(dataBytes, myRecipe->modulesArray[i].pulses);
@@ -1812,10 +1812,10 @@ static void injectPowderPlusWater(uint8_t *dataBytes, const uint16_t pulses, uin
         }
     }
 
-    if(*boilerPulse == 1){
-        *boilerPulse = 0;
-        doBoilerPulse(dataBytes, refTemp);
-    }
+    //if(*boilerPulse == 1){
+    //    *boilerPulse = 0;
+    //    doBoilerPulse(dataBytes, refTemp);
+    //}
 
 
 
@@ -2200,10 +2200,10 @@ static void injectPowderPlusWaterBackUp(uint8_t *dataBytes, const uint16_t pulse
     cTime = 0;
     rTime = 0;
 
-    if(*boilerPulse == 1){
-        *boilerPulse = 0;
-        doBoilerPulse(dataBytes, refTemp);
-    }
+    //if(*boilerPulse == 1){
+    //    *boilerPulse = 0;
+    //    doBoilerPulse(dataBytes, refTemp);
+    //}
 
     xTaskNotify(boilerTaskH, 0x20, eSetBits);
 
@@ -2367,10 +2367,10 @@ static void injectOnlyWaterLine(uint8_t *dataBytes, const uint16_t pulses,
     bool onWait = true;
 
     //ESP_LOGI(CONTROL_TASK_TAG, "Inject only water line: ON");
-    if(*boilerPulse == 1){
-        *boilerPulse = 0;
-        doBoilerPulse(dataBytes, refTemp);
-    }
+    //if(*boilerPulse == 1){
+    //    *boilerPulse = 0;
+    //    doBoilerPulse(dataBytes, refTemp);
+    //}
 
 
     xTaskNotify(boilerTaskH, 0x20, eSetBits);

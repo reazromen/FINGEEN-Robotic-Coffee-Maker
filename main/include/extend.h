@@ -35,13 +35,15 @@
 
 
 
-#define CONTROL_TASK_SIZE           6144   //6144
+// Stack sizes are bytes. This is a debug build with full newlib, so a
+// float sprintf or ESP_LOG needs about 2.5 KB on top of the task frame.
+#define CONTROL_TASK_SIZE           6144
 #define CONTROL_TASK_PRIORITY       5
-#define UI_TASK_SIZE                2048
+#define UI_TASK_SIZE                8192
 #define UI_TASK_PRIORITY            4
 #define INTERRUPTS_TASK_SIZE        4096
 #define INTERRUPTS_TASK_PRIORITY    6
-#define BOILER_TASK_SIZE            2048
+#define BOILER_TASK_SIZE            8192
 #define BOILER_TASK_PRIORITY        4
 
 #define STATUS_LED_PIN      GPIO_NUM_2
