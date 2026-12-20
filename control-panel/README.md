@@ -40,3 +40,7 @@ See api-contract.md. Connect the control plane to the FINGEEN backend only after
 Serve this directory as static files under /vending/control/ behind the authenticated Ops Caddy route. No Node server or frontend build step is required. The page uses relative CSS and JavaScript paths.
 
 A GitHub commit alone does not deploy files to hserver. Production deployment requires copying these files to the hserver Ops static webroot and confirming the Caddy route and Authelia policy.
+
+## Validation
+
+GitHub Actions runs a static check for dashboard JavaScript syntax, required files and absence of active network/command transports. The workflow packages the static console as a short-lived build artifact. It does not deploy to hserver.
