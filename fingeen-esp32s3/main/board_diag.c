@@ -30,14 +30,14 @@ static void log_memory_and_chip(void)
              chip.model, chip.revision, chip.cores, chip.features);
 
     if (flash_err == ESP_OK) {
-        ESP_LOGI(TAG, "Detected flash: %" PRIu32 " bytes (%.2f MiB); board reference: 16 MiB",
-                 flash_bytes, (double)flash_bytes / (1024.0 * 1024.0));
+        ESP_LOGI(TAG, "Detected flash: %" PRIu32 " bytes (%" PRIu32 " MiB); board reference: 16 MiB",
+                 flash_bytes, flash_bytes / (1024U * 1024U));
     } else {
         ESP_LOGE(TAG, "Could not read flash size: %s", esp_err_to_name(flash_err));
     }
 
-    ESP_LOGI(TAG, "Detected PSRAM: %u bytes (%.2f MiB); board reference: 8 MiB",
-             (unsigned)psram_bytes, (double)psram_bytes / (1024.0 * 1024.0));
+    ESP_LOGI(TAG, "Detected PSRAM: %u bytes (%u MiB); board reference: 8 MiB",
+             (unsigned)psram_bytes, (unsigned)(psram_bytes / (1024U * 1024U)));
     ESP_LOGI(TAG, "Free internal heap: %u bytes", (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL));
     ESP_LOGI(TAG, "Free 8-bit heap: %u bytes", (unsigned)heap_caps_get_free_size(MALLOC_CAP_8BIT));
 }
