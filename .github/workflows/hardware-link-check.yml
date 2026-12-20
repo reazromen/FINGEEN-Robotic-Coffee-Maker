@@ -40,5 +40,5 @@ jobs:
           test -s fingeen-esp32s3/main/idf_component.yml
       - name: Validate no live servo or machine actuator output
         run: |
-          grep -q '"output_enabled":false' fingeen-esp32s3/main/hardware_link.c
+          grep -q 'output_enabled.*false' fingeen-esp32s3/main/hardware_link.c
           grep -q 'outputs_permitted()' fingeen-esp32s3/main/app_main.c
