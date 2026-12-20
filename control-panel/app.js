@@ -181,6 +181,9 @@
       state.serialReader = null;
       if (state.serialPort === port) {
         state.serialConnected = false;
+        if (state.serialWriter) {
+          try { state.serialWriter.releaseLock(); } catch {}
+        }
         state.serialWriter = null;
         state.serialPort = null;
         setHardwareConnection(false, 'USB serial disconnected. Reconnect the board to continue.');
