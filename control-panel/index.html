@@ -22,7 +22,8 @@
       <div class="nav-label">MONITOR</div>
       <nav class="nav-group" aria-label="Main navigation">
         <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span><span>Overview</span><kbd>01</kbd></button>
-        <button class="nav-link" data-view="devices"><span class="nav-icon">▣</span><span>Devices</span><kbd>02</kbd></button>
+        <button class="nav-link" data-view="hardware"><span class="nav-icon">⌁</span><span>Hardware link</span><kbd>02</kbd></button>
+        <button class="nav-link" data-view="devices"><span class="nav-icon">▣</span><span>Devices</span><kbd>03</kbd></button>
         <button class="nav-link" data-view="telemetry"><span class="nav-icon">⌁</span><span>Telemetry</span><kbd>03</kbd></button>
         <button class="nav-link" data-view="events"><span class="nav-icon">≋</span><span>Event log</span><kbd>04</kbd></button>
       </nav>
@@ -97,6 +98,69 @@
             <article class="panel release-panel"><div class="release-top"><div class="release-icon">⇧</div><span class="state-pill state-draft">SCAFFOLD ONLY</span></div><div class="panel-kicker">CURRENT DEVELOPMENT BASELINE</div><h3>v0.1.0-scaffold</h3><p>ESP32-S3 state-machine scaffold. All actuator outputs are hard-disabled; this is not a flash-ready production release.</p><div class="release-meta"><span>Target <b>ESP32-S3</b></span><span>Channel <b>Development</b></span><span>Signature <b>Not generated</b></span></div></article>
             <article class="panel next-steps"><div class="panel-kicker">NEXT ENGINEERING GATES</div><h3>Ready the first hardware release</h3><div class="gate-list"><div><span class="gate-number">01</span><span>Confirm exact ESP32-S3 module and flash map</span><em>OPEN</em></div><div><span class="gate-number">02</span><span>Review GPIO, drivers and independent safety</span><em>OPEN</em></div><div><span class="gate-number">03</span><span>Build, sign and bench-test OTA package</span><em>OPEN</em></div></div></article>
           </div>
+        </section>
+
+        <section class="view" id="view-hardware">
+          <div class="page-heading">
+            <div><div class="eyebrow">USB / LIVE BOARD SESSION</div><h1>Hardware link<span class="heading-period">.</span></h1><p>Send test commands to the Waveshare board and read back real firmware diagnostics.</p></div>
+            <div class="heading-actions"><button class="button button-muted" data-hw-action="refresh">↻ <span>Read status</span></button><button class="button button-yellow" id="connectUsb">↔ Connect USB serial</button><button class="button button-muted" id="disconnectUsb" disabled>Disconnect</button></div>
+          </div>
+          <div class="hw-banner" id="hwBanner"><span class="hw-banner-dot"></span><div><b id="hwConnectionTitle">USB board not connected</b><span id="hwConnectionText">Use Chrome or Edge on HTTPS, then select the Waveshare USB Serial/JTAG port.</span></div><span class="hw-protocol-tag">FINGEEN USB v1</span></div>
+          <div class="hw-metrics">
+            <article class="stat-card"><div class="stat-top"><span>BOARD</span><span class="stat-icon">▣</span></div><div class="hw-value" id="hwBoard">—</div><div class="stat-foot" id="hwFirmware">Waiting for firmware</div></article>
+            <article class="stat-card"><div class="stat-top"><span>FLASH</span><span class="stat-icon">▤</span></div><div class="hw-value" id="hwFlash">—</div><div class="stat-foot">Detected by firmware</div></article>
+            <article class="stat-card"><div class="stat-top"><span>PSRAM</span><span class="stat-icon">▥</span></div><div class="hw-value" id="hwPsram">—</div><div class="stat-foot">Detected by firmware</div></article>
+            <article class="stat-card"><div class="stat-top"><span>FREE HEAP</span><span class="stat-icon">⌁</span></div><div class="hw-value" id="hwHeap">—</div><div class="stat-foot">8-bit allocatable heap</div></article>
+          </div>
+
+          <div class="hw-main-grid">
+            <article class="panel hw-led-panel">
+              <div class="panel-head"><div><div class="panel-kicker">ONBOARD WS2812 RING / GPIO38</div><h3>Seven independent RGB LEDs</h3></div><span class="subtle-tag">7 PIXELS</span></div>
+              <p class="hw-help">প্রতিটি pixel আলাদাভাবে রঙ বদলাবে। প্রথম test-এ brightness firmware থেকে 48/255-এ cap করা আছে।</p>
+              <div class="led-ring" id="ledRing">
+                <button class="led-pixel selected" data-led-index="0"><i></i><b>01</b></button>
+                <button class="led-pixel" data-led-index="1"><i></i><b>02</b></button>
+                <button class="led-pixel" data-led-index="2"><i></i><b>03</b></button>
+                <button class="led-pixel" data-led-index="3"><i></i><b>04</b></button>
+                <button class="led-pixel" data-led-index="4"><i></i><b>05</b></button>
+                <button class="led-pixel" data-led-index="5"><i></i><b>06</b></button>
+                <button class="led-pixel" data-led-index="6"><i></i><b>07</b></button>
+              </div>
+              <div class="led-control-row"><label for="ledColor">Selected LED color</label><input type="color" id="ledColor" value="#18d58a"><button class="button button-yellow" data-hw-action="apply-led">Apply to LED <span id="selectedLedLabel">01</span></button></div>
+              <div class="led-presets"><button data-led-preset="red"><i style="--swatch:#ff3333"></i>Red</button><button data-led-preset="green"><i style="--swatch:#20d987"></i>Green</button><button data-led-preset="blue"><i style="--swatch:#378cff"></i>Blue</button><button data-led-preset="amber"><i style="--swatch:#ffb52e"></i>Amber</button><button data-led-preset="purple"><i style="--swatch:#ba72ff"></i>Purple</button></div>
+              <div class="hw-actions"><button class="button button-outline" data-hw-action="led-test">▶ Run 7-colour self-test</button><button class="button button-muted" data-hw-action="led-clear">Clear all LEDs</button><button class="button button-muted" data-hw-action="led-all-green">All green</button></div>
+              <div class="hw-note"><span>!</span> LEDs are driven on the real board only after USB connection. Disconnecting USB stops new commands.</div>
+            </article>
+
+            <article class="panel hw-sensor-panel">
+              <div class="panel-head"><div><div class="panel-kicker">I²C / BOARD DIAGNOSTICS</div><h3>Live hardware readings</h3></div><button class="button button-muted small-button" data-hw-action="scan">Scan I²C</button></div>
+              <div class="bus-map"><span class="bus-pin">SDA <b>GPIO11</b></span><span class="bus-line"></span><span class="bus-pin">SCL <b>GPIO10</b></span></div>
+              <div class="sensor-grid">
+                <div><small>ESP32 chip</small><b id="hwChip">—</b></div>
+                <div><small>CPU cores</small><b id="hwCores">—</b></div>
+                <div><small>Internal heap</small><b id="hwInternalHeap">—</b></div>
+                <div><small>I²C devices</small><b id="hwI2cCount">—</b></div>
+              </div>
+              <div class="i2c-addresses"><div class="address-title">Detected I²C addresses</div><div id="hwI2cList" class="address-list"><span class="address-empty">Connect board and run scan</span></div></div>
+              <div class="hw-actions"><button class="button button-outline" data-hw-action="status">Read board status</button><button class="button button-muted" data-hw-action="ping">USB ping test</button></div>
+              <div class="hw-note"><span>i</span> এখানে real chip memory ও I²C ACK দেখা যাবে; অজানা address-কে sensor হিসেবে ধরে নেওয়া হবে না।</div>
+            </article>
+          </div>
+
+          <div class="hw-secondary-grid">
+            <article class="panel servo-panel">
+              <div class="panel-head"><div><div class="panel-kicker">SERVO COMMAND CHANNEL</div><h3>Servo target preview</h3></div><span class="state-pill state-offline">OUTPUT LOCKED</span></div>
+              <p class="hw-help">Panel angle command firmware-এ পাঠাবে। কিন্তু servo driver, GPIO mapping ও external 5V supply কমিশন না হওয়া পর্যন্ত firmware কোনো PWM output দেবে না।</p>
+              <div class="servo-visual"><div class="servo-dial"><span id="servoAngleVisual">90°</span><small>TARGET ANGLE</small></div><div class="servo-values"><label for="servoAngle">Target angle <b id="servoAngleLabel">90°</b></label><input id="servoAngle" type="range" min="0" max="180" value="90"><div class="range-ends"><span>0°</span><span>90°</span><span>180°</span></div><button class="button button-yellow full-width" data-hw-action="servo-preview">Send servo preview command</button></div></div>
+              <div id="servoResult" class="servo-result"><span class="status-dot gray"></span> No servo command sent in this session.</div>
+            </article>
+            <article class="panel command-panel">
+              <div class="panel-head"><div><div class="panel-kicker">USB SERIAL / PROTOCOL</div><h3>Command monitor</h3></div><span class="subtle-tag" id="hwCommandCount">0 COMMANDS</span></div>
+              <div class="command-log" id="hwCommandLog"><div class="log-empty">Connect the board to start the two-way command log.</div></div>
+              <div class="command-foot"><span>115200 baud · JSON events prefixed @@</span><span id="hwLastEvent">Waiting</span></div>
+            </article>
+          </div>
+          <div class="demo-banner hw-safety-banner"><span class="demo-pulse"></span><div><b>HARDWARE SAFETY</b><span>Only the 7 onboard RGB LEDs are physically actuated. Servo commands are received and acknowledged as preview-only. Heater, pump, robot arm and audio amplifier remain disabled.</span></div></div>
         </section>
 
         <section class="view" id="view-devices">

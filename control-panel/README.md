@@ -44,3 +44,17 @@ A GitHub commit alone does not deploy files to hserver. Production deployment re
 ## Validation
 
 GitHub Actions runs a static check for dashboard JavaScript syntax, required files and absence of active network/command transports. The workflow packages the static console as a short-lived build artifact. It does not deploy to hserver.
+
+## USB hardware link test
+
+The Hardware Link page uses the browser Web Serial API over HTTPS (desktop Chrome/Edge) to connect directly to the ESP32-S3 USB Serial/JTAG console at 115200 baud. Firmware protocol frames start with `@@` followed by one JSON object per line.
+
+Commands:
+- `PING`, `STATUS`, `SCAN`
+- `LED <0..6> <r> <g> <b>` and `LEDALL <r> <g> <b>`
+- `CLEAR`
+- `SERVO_PREVIEW <0..15> <0..180>`
+
+The seven WS2812 RGB LEDs are physically controlled on GPIO38. I2C scanning uses GPIO11/GPIO10. Chip/flash/PSRAM/heap values are read from the ESP32 itself.
+
+Servo commands are deliberately preview-only: the firmware returns the requested channel/angle but does not produce PWM. No servo GPIO/driver or external servo power supply has been commissioned. Real sensor values beyond chip/memory and I2C ACK discovery require the actual sensor modules and their drivers.

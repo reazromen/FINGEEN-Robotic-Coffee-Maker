@@ -96,7 +96,7 @@ void fingeen_board_diag_run(void)
     ESP_LOGI(TAG, "I2S: MCLK=GPIO12 BCLK=GPIO13 LRCK=GPIO14");
     ESP_LOGI(TAG, "I2S speaker DOUT=GPIO16, microphone DIN=GPIO15");
     ESP_LOGI(TAG, "PA enable is via TCA9555 expander EXIO8; amplifier stays disabled.");
-    ESP_LOGI(TAG, "No I2S, amplifier, LED, actuator, heater, pump or motor output is enabled in this diagnostic build.");
+    ESP_LOGI(TAG, "No I2S, amplifier or machine actuator output is enabled. The RGB ring is initialized separately and stays dark until a USB LED test command arrives.");
 
     scan_board_i2c();
     ESP_LOGI(TAG, "========== BOARD BRING-UP COMPLETE ==========");
