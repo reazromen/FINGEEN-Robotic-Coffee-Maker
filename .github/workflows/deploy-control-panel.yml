@@ -1,0 +1,50 @@
+name: Deploy FINGEEN Firmware Control Panel
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "control-panel/**"
+      - "deployment/hserver-vending-control.sh"
+      - ".github/workflows/deploy-control-panel.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fingeen-vending-control-deploy
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate static dashboard source
+        run: |
+          test -s control-panel/index.html
+          test -s control-panel/app.js
+          test -s control-panel/styles.css
+          node --check control-panel/app.js
+          grep -q 'FIRMWARE CONTROL' control-panel/index.html
+          grep -q 'id="view-firmware"' control-panel/index.html
+          grep -q 'id="view-telemetry"' control-panel/index.html
+      - name: Validate guarded deployment script
+        run: bash -n deployment/hserver-vending-control.sh
+
+  deploy-hserver:
+    needs: validate
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy isolated control panel route
+        run: bash deployment/hserver-vending-control.sh
+      - name: Verify deployed console assets
+        run: |
+          test -s /home/romen/services/hserver-caddy/www/vending/control/index.html
+          test -s /home/romen/services/hserver-caddy/www/vending/control/app.js
+          test -s /home/romen/services/hserver-caddy/www/vending/control/styles.css
+          grep -q 'FIRMWARE CONTROL' /home/romen/services/hserver-caddy/www/vending/control/index.html
