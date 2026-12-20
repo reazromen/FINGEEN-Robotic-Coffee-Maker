@@ -13,7 +13,7 @@ void app_main(void)
     machine_state_init();
 
     ESP_LOGI(TAG, "FINGEEN Robotic Coffee Maker firmware starting");
-    ESP_LOGI(TAG, "Firmware profile: waveshare-esp32-s3-audio-board / bring-up 0.1.1");
+    ESP_LOGI(TAG, "Firmware profile: waveshare-esp32-s3-audio-board / bring-up 0.1.2");
 
     /* Board-level diagnostics only: no machine actuator or power-stage control. */
     fingeen_board_diag_run();
