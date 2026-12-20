@@ -1,0 +1,44 @@
+name: FINGEEN USB Hardware Link Checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "control-panel/**"
+      - "fingeen-esp32s3/**"
+      - ".github/workflows/hardware-link-check.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "control-panel/**"
+      - "fingeen-esp32s3/**"
+      - ".github/workflows/hardware-link-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  static-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate dashboard JavaScript
+        run: node --check control-panel/app.js
+      - name: Validate hardware protocol and board configuration
+        run: |
+          grep -q 'navigator.serial' control-panel/app.js
+          grep -q 'SERVO_PREVIEW' control-panel/app.js
+          grep -q 'SERVO_PREVIEW' fingeen-esp32s3/main/hardware_link.c
+          grep -q 'GPIO_NUM_38' fingeen-esp32s3/main/hardware_link.c
+          grep -q 'BOARD_RGB_COUNT 7' fingeen-esp32s3/main/hardware_link.c
+          grep -q 'esp_err_t fingeen_hardware_link_init' fingeen-esp32s3/main/hardware_link.c
+          test -s control-panel/index.html
+          test -s control-panel/styles.css
+          test -s fingeen-esp32s3/main/idf_component.yml
+      - name: Validate no live servo or machine actuator output
+        run: |
+          grep -q '"output_enabled":false' fingeen-esp32s3/main/hardware_link.c
+          grep -q 'outputs_permitted()' fingeen-esp32s3/main/app_main.c
