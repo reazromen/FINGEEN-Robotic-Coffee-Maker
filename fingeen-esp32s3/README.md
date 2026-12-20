@@ -39,7 +39,7 @@ A 16 MB partition layout reserves:
 - 4 MB factory app slot
 - 4 MB OTA slot A
 - 4 MB OTA slot B
-- 3.875 MB LittleFS data area
+- 3.875 MB SPIFFS data area
 
 The flash layout is for the FINGEEN board profile; do not use this image on a different ESP32-S3 board without checking flash/PSRAM and partition compatibility.
 
