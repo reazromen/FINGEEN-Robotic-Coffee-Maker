@@ -1,0 +1,75 @@
+name: Build FINGEEN Waveshare ESP32-S3 Audio Firmware
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "fingeen-esp32s3/**"
+      - ".github/workflows/build-waveshare-audio.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fingeen-waveshare-audio-firmware
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build with Waveshare-supported ESP-IDF
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v5.5.2
+          target: esp32s3
+          path: fingeen-esp32s3
+          command: >-
+            idf.py build &&
+            esptool.py --chip esp32s3 merge_bin
+            -o build/fingeen-waveshare-esp32-s3-audio-bringup.bin
+            @build/flash_args
+
+      - name: Assemble flash package and SHA-256 manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          cp fingeen-esp32s3/build/fingeen-waveshare-esp32-s3-audio-bringup.bin release/
+          cp fingeen-esp32s3/build/bootloader/bootloader.bin release/
+          cp fingeen-esp32s3/build/partition_table/partition-table.bin release/
+          cp fingeen-esp32s3/build/fingeen_robotic_coffee_maker.bin release/
+          cp fingeen-esp32s3/build/flash_args release/
+          cp fingeen-esp32s3/sdkconfig.defaults release/
+          cp fingeen-esp32s3/partitions.csv release/
+          cat > release/FLASH-README.txt <<'EOF'
+          FINGEEN Waveshare ESP32-S3-AUDIO-Board bring-up firmware
+          Target: ESP32-S3R8 / 16 MB flash / 8 MB octal PSRAM
+          ESP-IDF: v5.5.2
+          Build: safe diagnostic only (no I2S audio, amplifier, motors, heater or pump)
+          
+          Recommended USB flash:
+            idf.py -p PORT flash monitor
+          
+          Merged image:
+            fingeen-waveshare-esp32-s3-audio-bringup.bin
+          
+          This merged image contains multiple flash segments at their configured addresses.
+          Flash only on the Waveshare ESP32-S3-AUDIO-Board. Do not use on another board.
+          Do not run erase-flash unless troubleshooting a partition/bootloader mismatch.
+          EOF
+          (cd release && sha256sum *.bin > SHA256SUMS.txt)
+
+      - name: Upload flashable firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: fingeen-waveshare-esp32-s3-audio-bringup
+          path: release/
+          if-no-files-found: error
+          retention-days: 30
