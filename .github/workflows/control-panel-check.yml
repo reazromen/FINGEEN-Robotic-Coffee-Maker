@@ -1,0 +1,47 @@
+name: FINGEEN Firmware Control Panel
+
+on:
+  push:
+    branches: [fingeen-control-panel]
+    paths:
+      - "control-panel/**"
+      - "deployment/**"
+      - ".github/workflows/control-panel-check.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "control-panel/**"
+      - "deployment/**"
+      - ".github/workflows/control-panel-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  static-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate dashboard JavaScript
+        run: node --check control-panel/app.js
+      - name: Validate required static assets
+        run: |
+          test -s control-panel/index.html
+          test -s control-panel/styles.css
+          test -s control-panel/app.js
+          grep -q 'id="view-overview"' control-panel/index.html
+          grep -q 'id="view-firmware"' control-panel/index.html
+          grep -q 'id="view-telemetry"' control-panel/index.html
+      - name: Ensure preview has no live command transport
+        run: |
+          ! grep -E 'fetch\(|XMLHttpRequest|new WebSocket|mqtt\.connect' control-panel/app.js
+      - name: Package static dashboard
+        run: tar -czf fingeen-firmware-control-panel.tar.gz -C control-panel .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fingeen-firmware-control-panel
+          path: fingeen-firmware-control-panel.tar.gz
+          retention-days: 14
