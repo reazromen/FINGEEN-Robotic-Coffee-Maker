@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11130f">
+  <meta name="description" content="FINGEEN firmware control panel for robotic coffee machines.">
+  <meta name="robots" content="noindex,nofollow">
+  <title>FINGEEN Control — Firmware Console</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="app-frame">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="./" aria-label="FINGEEN Control home">
+        <span class="brand-symbol"><i></i><i></i></span>
+        <span class="brand-text"><b>FINGEEN</b><small>FIRMWARE CONTROL</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <button class="workspace-switch"><span class="workspace-dot"></span><span><b>Vending Lab</b><small>Robotic Coffee Maker</small></span><span class="chevron">⌄</span></button>
+      <div class="nav-label">MONITOR</div>
+      <nav class="nav-group" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span><span>Overview</span><kbd>01</kbd></button>
+        <button class="nav-link" data-view="devices"><span class="nav-icon">▣</span><span>Devices</span><kbd>02</kbd></button>
+        <button class="nav-link" data-view="telemetry"><span class="nav-icon">⌁</span><span>Telemetry</span><kbd>03</kbd></button>
+        <button class="nav-link" data-view="events"><span class="nav-icon">≋</span><span>Event log</span><kbd>04</kbd></button>
+      </nav>
+      <div class="nav-label">MANAGE</div>
+      <nav class="nav-group" aria-label="Device management">
+        <button class="nav-link" data-view="firmware"><span class="nav-icon">⇧</span><span>Firmware & OTA</span><kbd>05</kbd></button>
+        <button class="nav-link" data-view="recipes"><span class="nav-icon">☷</span><span>Recipes</span><kbd>06</kbd></button>
+        <button class="nav-link" data-view="settings"><span class="nav-icon">⚙</span><span>Configuration</span><kbd>07</kbd></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note"><span class="note-mark">!</span><div><b>Safe mode is active</b><small>Hardware commands are disabled until commissioning.</small></div></div>
+      <div class="sidebar-footer"><span class="avatar">F</span><span><b>FINGEEN Lab</b><small>Prototype workspace</small></span><button aria-label="More workspace options">···</button></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumbs"><span>VENDING LAB</span><b>/</b><strong id="breadcrumbTitle">Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="environment"><i></i> DEVELOPMENT</span>
+          <span class="top-divider"></span>
+          <button class="top-icon" data-action="notifications" aria-label="Notifications">♧<em></em></button>
+          <button class="user-chip"><span class="user-avatar">RR</span><span><b>Operator</b><small>Admin workspace</small></span><span class="chevron">⌄</span></button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="view active" id="view-overview">
+          <div class="page-heading">
+            <div><div class="eyebrow">FLEET / MACHINE 001</div><h1>Machine overview<span class="heading-period">.</span></h1><p>Firmware, device health and operating readiness at a glance.</p></div>
+            <div class="heading-actions"><button class="button button-muted" data-action="refresh">↻ <span>Refresh</span></button><button class="button button-yellow" data-action="new-release">＋ New firmware release</button></div>
+          </div>
+          <div class="demo-banner"><span class="demo-pulse"></span><div><b>CONTROL PANEL PREVIEW</b><span>Illustrative configuration only. No ESP32-S3 device is enrolled; telemetry and actions are not live.</span></div><span class="demo-banner-right">SIMULATION / NO HARDWARE</span></div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span>ENROLLED DEVICES</span><span class="stat-icon">▣</span></div><div class="stat-value">00 <small>/ 01 planned</small></div><div class="stat-foot"><span class="status-dot gray"></span> No device connected</div></article>
+            <article class="stat-card"><div class="stat-top"><span>FLEET HEALTH</span><span class="stat-icon">♡</span></div><div class="stat-value">— <small>not available</small></div><div class="stat-foot"><span class="status-dot gray"></span> Waiting for telemetry</div></article>
+            <article class="stat-card"><div class="stat-top"><span>OTA CAMPAIGNS</span><span class="stat-icon">⇧</span></div><div class="stat-value">00 <small>active</small></div><div class="stat-foot"><span class="status-dot gray"></span> No signed release published</div></article>
+            <article class="stat-card"><div class="stat-top"><span>OPEN ALERTS</span><span class="stat-icon">⚑</span></div><div class="stat-value">— <small>unverified</small></div><div class="stat-foot"><span class="status-dot gray"></span> Alert pipeline not connected</div></article>
+          </div>
+          <div class="section-head"><div><div class="eyebrow">DEVICE STATUS</div><h2>Machine readiness</h2></div><button class="text-button" data-view-link="devices">View device details →</button></div>
+          <div class="overview-grid">
+            <article class="panel machine-panel">
+              <div class="panel-head"><div><div class="panel-kicker">PRIMARY MACHINE</div><h3>FINGEEN Coffee Maker <span class="machine-id">FGM-COFFEE-001</span></h3></div><span class="state-pill state-offline"><i></i> NOT ENROLLED</span></div>
+              <div class="machine-visual">
+                <div class="machine-art"><div class="machine-topline"></div><div class="machine-screen"><span>FINGEEN</span><b>READY<span>.</span></b><small>DEVICE PREVIEW</small></div><div class="machine-cup"><div class="cup-handle"></div><div class="cup-liquid"></div></div><div class="machine-platform"></div><div class="machine-base"></div><div class="machine-label">PROTOTYPE / 001</div></div>
+                <div class="machine-details">
+                  <div class="detail-row"><span>Connection</span><b><i class="status-dot gray"></i> Offline</b></div>
+                  <div class="detail-row"><span>Controller</span><b>ESP32-S3 <small>planned</small></b></div>
+                  <div class="detail-row"><span>Firmware</span><b>v0.1.0-scaffold</b></div>
+                  <div class="detail-row"><span>Last seen</span><b>Never connected</b></div>
+                  <div class="detail-row"><span>Provisioning</span><b><span class="mini-tag">NOT STARTED</span></b></div>
+                  <button class="button button-outline full-width" data-view-link="devices">Open device profile <span>↗</span></button>
+                </div>
+              </div>
+              <div class="machine-bottom"><span><i class="status-dot gray"></i> Safe mode / outputs disabled</span><span>Updated just now <b class="muted">(page render)</b></span></div>
+            </article>
+            <article class="panel component-panel">
+              <div class="panel-head"><div><div class="panel-kicker">SUBSYSTEMS</div><h3>Component health</h3></div><span class="subtle-tag">NOT COMMISSIONED</span></div>
+              <div class="component-list">
+                <div class="component-row"><span class="component-glyph">⌘</span><div><b>Main controller</b><small>ESP32-S3 · target board</small></div><span class="component-state unknown">UNKNOWN</span></div>
+                <div class="component-row"><span class="component-glyph">↯</span><div><b>Power & thermal</b><small>Heater interlock / thermal cutoff</small></div><span class="component-state unknown">UNKNOWN</span></div>
+                <div class="component-row"><span class="component-glyph">◉</span><div><b>Payment validator</b><small>Banknote acceptor interface</small></div><span class="component-state pending">NOT SELECTED</span></div>
+                <div class="component-row"><span class="component-glyph">⌖</span><div><b>Robot arm</b><small>Joint drivers / homing sensors</small></div><span class="component-state pending">NOT SELECTED</span></div>
+                <div class="component-row"><span class="component-glyph">♨</span><div><b>Coffee subsystem</b><small>Pump / flow / temperature sensors</small></div><span class="component-state unknown">UNKNOWN</span></div>
+                <div class="component-row"><span class="component-glyph">⊙</span><div><b>Emergency stop</b><small>Independent hardware safety chain</small></div><span class="component-state required">REQUIRED</span></div>
+              </div>
+              <div class="component-note">Health states will update when the device telemetry contract is implemented.</div>
+            </article>
+          </div>
+          <div class="section-head lower-head"><div><div class="eyebrow">RELEASE MANAGEMENT</div><h2>Firmware channel</h2></div><button class="text-button" data-view-link="firmware">Open OTA manager →</button></div>
+          <div class="release-grid">
+            <article class="panel release-panel"><div class="release-top"><div class="release-icon">⇧</div><span class="state-pill state-draft">SCAFFOLD ONLY</span></div><div class="panel-kicker">CURRENT DEVELOPMENT BASELINE</div><h3>v0.1.0-scaffold</h3><p>ESP32-S3 state-machine scaffold. All actuator outputs are hard-disabled; this is not a flash-ready production release.</p><div class="release-meta"><span>Target <b>ESP32-S3</b></span><span>Channel <b>Development</b></span><span>Signature <b>Not generated</b></span></div></article>
+            <article class="panel next-steps"><div class="panel-kicker">NEXT ENGINEERING GATES</div><h3>Ready the first hardware release</h3><div class="gate-list"><div><span class="gate-number">01</span><span>Confirm exact ESP32-S3 module and flash map</span><em>OPEN</em></div><div><span class="gate-number">02</span><span>Review GPIO, drivers and independent safety</span><em>OPEN</em></div><div><span class="gate-number">03</span><span>Build, sign and bench-test OTA package</span><em>OPEN</em></div></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="view-devices">
+          <div class="page-heading"><div><div class="eyebrow">FLEET MANAGEMENT</div><h1>Devices<span class="heading-period">.</span></h1><p>Enroll, identify and inspect FINGEEN coffee machines.</p></div><button class="button button-yellow" data-action="enroll">＋ Enroll device</button></div>
+          <div class="panel table-panel"><div class="panel-head"><div><div class="panel-kicker">DEVICE REGISTRY</div><h3>Registered machines</h3></div><span class="subtle-tag">1 PLANNED / 0 ENROLLED</span></div><div class="table-scroll"><table><thead><tr><th>DEVICE</th><th>HARDWARE</th><th>FIRMWARE</th><th>CONNECTION</th><th>LAST SEEN</th><th></th></tr></thead><tbody><tr><td><div class="table-device"><span class="device-avatar">☕</span><span><b>FINGEEN Coffee Maker</b><small>FGM-COFFEE-001</small></span></div></td><td>ESP32-S3 <small class="table-sub">Planned</small></td><td>v0.1.0-scaffold</td><td><span class="state-pill state-offline"><i></i> NOT ENROLLED</span></td><td>Never</td><td><button class="row-action" data-action="device-detail">•••</button></td></tr></tbody></table></div><div class="empty-foot"><span class="status-dot gray"></span> Showing the planned prototype record. No connected hardware is being reported.</div></div>
+          <div class="two-column"><article class="panel"><div class="panel-kicker">IDENTITY & PROVISIONING</div><h3>Device enrollment</h3><p class="muted-copy">Production enrollment should use a unique device identity and a one-time claim token. Do not ship shared API keys or hard-coded credentials.</p><div class="config-line"><span>Identity format</span><b>FGM-COFFEE-####</b></div><div class="config-line"><span>Authentication</span><b>Per-device certificate / token</b></div><div class="config-line"><span>Provisioning status</span><b class="amber-text">Not configured</b></div></article><article class="panel"><div class="panel-kicker">FLEET POLICY</div><h3>Rollout defaults</h3><div class="config-line"><span>Default channel</span><b>Development</b></div><div class="config-line"><span>Rollout strategy</span><b>Canary → staged</b></div><div class="config-line"><span>Health gate</span><b>Telemetry + heartbeat</b></div><div class="config-line"><span>Rollback</span><b>Previous signed release</b></div></article></div>
+        </section>
+
+        <section class="view" id="view-telemetry">
+          <div class="page-heading"><div><div class="eyebrow">OBSERVABILITY</div><h1>Telemetry<span class="heading-period">.</span></h1><p>Machine health signals, sensor values and operating history.</p></div><span class="subtle-tag">WAITING FOR DEVICE DATA</span></div>
+          <div class="demo-banner"><span class="demo-pulse"></span><div><b>NO TELEMETRY SOURCE</b><span>Charts are intentionally empty. No simulated temperatures or sensor readings are presented as live machine data.</span></div></div>
+          <div class="telemetry-grid"><article class="panel telemetry-card"><div class="panel-kicker">BOILER TEMPERATURE</div><div class="telemetry-reading">— <small>°C</small></div><div class="chart-placeholder"><span>Waiting for temperature sensor</span><svg viewBox="0 0 540 100" preserveAspectRatio="none"><path d="M0 70H540" stroke="currentColor" stroke-dasharray="4 6" fill="none"/></svg></div><div class="telemetry-foot"><span>Source: not connected</span><b>NO DATA</b></div></article><article class="panel telemetry-card"><div class="panel-kicker">WATER LEVEL</div><div class="telemetry-reading">— <small>%</small></div><div class="chart-placeholder"><span>Waiting for level sensor</span><svg viewBox="0 0 540 100" preserveAspectRatio="none"><path d="M0 70H540" stroke="currentColor" stroke-dasharray="4 6" fill="none"/></svg></div><div class="telemetry-foot"><span>Source: not connected</span><b>NO DATA</b></div></article><article class="panel telemetry-card"><div class="panel-kicker">SUPPLY VOLTAGE</div><div class="telemetry-reading">— <small>V</small></div><div class="chart-placeholder"><span>Waiting for power monitor</span><svg viewBox="0 0 540 100" preserveAspectRatio="none"><path d="M0 70H540" stroke="currentColor" stroke-dasharray="4 6" fill="none"/></svg></div><div class="telemetry-foot"><span>Source: not connected</span><b>NO DATA</b></div></article><article class="panel telemetry-card"><div class="panel-kicker">MOTOR / ACTUATOR HEALTH</div><div class="telemetry-reading">— <small>state</small></div><div class="chart-placeholder"><span>Waiting for driver feedback</span><svg viewBox="0 0 540 100" preserveAspectRatio="none"><path d="M0 70H540" stroke="currentColor" stroke-dasharray="4 6" fill="none"/></svg></div><div class="telemetry-foot"><span>Source: not connected</span><b>NO DATA</b></div></article></div>
+        </section>
+
+        <section class="view" id="view-events">
+          <div class="page-heading"><div><div class="eyebrow">AUDIT & DIAGNOSTICS</div><h1>Event log<span class="heading-period">.</span></h1><p>Provisioning, firmware, safety and machine lifecycle events.</p></div><button class="button button-muted" data-action="export-logs">⇩ Export log</button></div>
+          <div class="panel table-panel"><div class="panel-head"><div><div class="panel-kicker">RECENT EVENTS</div><h3>System activity</h3></div><span class="subtle-tag">STATIC PROJECT EVENTS</span></div><div class="event-list"><div class="event-row"><span class="event-type event-info">i</span><div><b>Control panel project initialized</b><small>Dashboard scaffold · no device interaction</small></div><time>Project setup</time></div><div class="event-row"><span class="event-type event-warn">!</span><div><b>Hardware commissioning required</b><small>GPIO map, E-stop and thermal safety are not verified</small></div><time>Open</time></div><div class="event-row"><span class="event-type event-info">i</span><div><b>ESP32-S3 state-machine scaffold detected</b><small>Actuator outputs are hard-disabled in the starter firmware</small></div><time>Source review</time></div><div class="event-row"><span class="event-type event-pending">·</span><div><b>Device enrollment has not started</b><small>Waiting for factory identity and secure provisioning</small></div><time>Pending</time></div><div class="event-row"><span class="event-type event-pending">·</span><div><b>OTA signing key not configured</b><small>No firmware package can be promoted to a device</small></div><time>Pending</time></div></div><div class="empty-foot">These are project setup notes, not device-generated production logs.</div></div>
+        </section>
+
+        <section class="view" id="view-firmware">
+          <div class="page-heading"><div><div class="eyebrow">RELEASE ENGINEERING</div><h1>Firmware & OTA<span class="heading-period">.</span></h1><p>Build, sign, stage and roll back device firmware releases.</p></div><button class="button button-yellow" data-action="new-release">＋ Create release draft</button></div>
+          <div class="ota-summary"><div class="panel ota-current"><div class="panel-kicker">CURRENT SOURCE BASELINE</div><div class="ota-version">v0.1.0-scaffold</div><p>ESP32-S3 safe state-machine scaffold · development only</p><div class="ota-properties"><span>Target<b>ESP32-S3</b></span><span>Channel<b>Development</b></span><span>Signed<b>No</b></span></div></div><div class="panel ota-policy"><div class="panel-kicker">OTA POLICY</div><h3>Secure staged rollout</h3><div class="policy-line"><span>Artifact signature</span><b class="amber-text">Not configured</b></div><div class="policy-line"><span>Rollback slot</span><b>Requires partition review</b></div><div class="policy-line"><span>Canary group</span><b>Not configured</b></div><div class="policy-line"><span>Auto rollout</span><b>Disabled</b></div></div></div>
+          <div class="panel table-panel"><div class="panel-head"><div><div class="panel-kicker">RELEASE LIBRARY</div><h3>Firmware artifacts</h3></div><span class="subtle-tag">NO RELEASES PUBLISHED</span></div><div class="release-empty"><div class="upload-symbol">⇧</div><b>No signed firmware releases yet</b><span>Create a draft to register build metadata. File upload, signing and OTA delivery require the release API to be connected.</span><button class="button button-outline" data-action="new-release">Create draft release</button></div></div>
+        </section>
+
+        <section class="view" id="view-recipes">
+          <div class="page-heading"><div><div class="eyebrow">MACHINE CONFIGURATION</div><h1>Recipes<span class="heading-period">.</span></h1><p>Maintain product recipes separately from device execution.</p></div><button class="button button-yellow" data-action="new-recipe">＋ New recipe draft</button></div>
+          <div class="demo-banner"><span class="demo-pulse"></span><div><b>LOCAL DRAFTS ONLY</b><span>Recipe values are examples. They are not synchronized to a machine or used to control heater/pump outputs.</span></div></div>
+          <div class="recipe-grid"><article class="panel recipe-card"><div class="recipe-symbol">☕</div><div class="recipe-meta"><span class="subtle-tag">DRAFT / 01</span><span class="recipe-type">HOT</span></div><h3>Classic hot coffee</h3><p>Instant coffee · measured hot water</p><div class="recipe-stats"><span>Water<b>180 ml</b></span><span>Coffee<b>2.0 g</b></span><span>Sugar<b>Optional</b></span></div><button class="button button-outline full-width" data-action="edit-recipe" data-recipe="Classic hot coffee">Edit local draft</button></article><article class="panel recipe-card"><div class="recipe-symbol">◉</div><div class="recipe-meta"><span class="subtle-tag">DRAFT / 02</span><span class="recipe-type">COLD</span></div><h3>Classic iced coffee</h3><p>Instant coffee · chilled serving profile</p><div class="recipe-stats"><span>Water<b>120 ml</b></span><span>Coffee<b>2.0 g</b></span><span>Ice<b>120 g</b></span></div><button class="button button-outline full-width" data-action="edit-recipe" data-recipe="Classic iced coffee">Edit local draft</button></article><article class="panel recipe-card add-recipe" data-action="new-recipe"><div class="add-recipe-plus">＋</div><b>Add a recipe draft</b><span>Build a menu profile for later review.</span></article></div>
+        </section>
+
+        <section class="view" id="view-settings">
+          <div class="page-heading"><div><div class="eyebrow">PLATFORM SETTINGS</div><h1>Configuration<span class="heading-period">.</span></h1><p>Endpoints, identity, security boundaries and rollout policies.</p></div><span class="subtle-tag">NOT CONNECTED</span></div>
+          <div class="settings-grid"><article class="panel settings-card"><div class="panel-kicker">API CONNECTION</div><h3>Control plane endpoint</h3><label>API base URL<input value="/vending-api" readonly></label><label>MQTT broker<input value="Not configured" readonly></label><label>Telemetry transport<input value="HTTPS ingest / MQTT (planned)" readonly></label><div class="settings-warning">No API endpoint is currently connected. These fields are display-only configuration placeholders.</div></article><article class="panel settings-card"><div class="panel-kicker">DEVICE SECURITY</div><h3>Identity & trust</h3><div class="config-line"><span>Authentication</span><b>Per-device credentials</b></div><div class="config-line"><span>OTA verification</span><b>Signed artifact required</b></div><div class="config-line"><span>Transport</span><b>TLS required</b></div><div class="config-line"><span>Emergency stop</span><b class="amber-text">Hardware interlock required</b></div></article><article class="panel settings-card"><div class="panel-kicker">SAFETY POLICY</div><h3>Actuator controls</h3><div class="safety-lock"><span>⊘</span><div><b>Outputs locked</b><small>Motor, heater and pump controls are unavailable until commissioning.</small></div></div><div class="config-line"><span>Safe state on fault</span><b>All outputs disabled</b></div><div class="config-line"><span>Manual override</span><b>Not available in dashboard</b></div></article><article class="panel settings-card"><div class="panel-kicker">ABOUT THIS CONSOLE</div><h3>FINGEEN Control</h3><div class="config-line"><span>Dashboard version</span><b>0.1.0-preview</b></div><div class="config-line"><span>Firmware target</span><b>ESP32-S3</b></div><div class="config-line"><span>Deployment path</span><b>/vending/control/</b></div><div class="config-line"><span>Data mode</span><b>Static project preview</b></div></article></div>
+        </section>
+      </div>
+      <footer class="main-footer"><span><b>FINGEEN</b> CONTROL PLANE <i>·</i> FIRMWARE CONSOLE v0.1.0</span><span>SAFE BY DEFAULT <i>·</i> MACHINE COMMANDS DISABLED</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><div class="eyebrow" id="modalEyebrow">LOCAL DRAFT</div><h2 id="modalTitle">Create draft</h2></div><button class="modal-close" data-action="close-modal" aria-label="Close">×</button></div>
+      <div id="modalBody"></div>
+      <div class="modal-actions"><button class="button button-muted" data-action="close-modal">Cancel</button><button class="button button-yellow" id="modalSave">Save local draft</button></div>
+      <p class="modal-footnote">Saved in this browser only. Nothing is uploaded or sent to a machine.</p>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
