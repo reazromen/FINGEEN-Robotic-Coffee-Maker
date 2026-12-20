@@ -37,9 +37,10 @@ jobs:
           path: fingeen-esp32s3
           command: >-
             idf.py build &&
+            cd build &&
             esptool.py --chip esp32s3 merge_bin
-            -o build/fingeen-waveshare-esp32-s3-audio-bringup.bin
-            @build/flash_args
+            -o fingeen-waveshare-esp32-s3-audio-bringup.bin
+            @flash_args
 
       - name: Assemble flash package and SHA-256 manifest
         shell: bash
