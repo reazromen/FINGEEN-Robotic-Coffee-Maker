@@ -18,6 +18,8 @@ Target board: **Waveshare ESP32-S3-AUDIO-Board** (SKU 32184 / 32185), using the 
 
 Use ESP-IDF **v5.5.1 or newer**. The CI build is pinned to v5.5.2 to match the Waveshare guide.
 
+Firmware build ID: `0.1.2-waveshare-bring-up`.
+
 ## First flash goal
 
 The first image is a diagnostic / board bring-up firmware. It logs:
