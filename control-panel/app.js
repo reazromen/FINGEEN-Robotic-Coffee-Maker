@@ -72,7 +72,7 @@
       return false;
     }
     try {
-      await state.serialWriter.write(new TextEncoder().encode(command + '\\n'));
+      await state.serialWriter.write(new TextEncoder().encode(command + '\n'));
       state.commandCount += 1;
       const counter = $('#hwCommandCount');
       if (counter) counter.textContent = state.commandCount + ' COMMANDS';
@@ -161,8 +161,8 @@
         if (done) break;
         state.serialBuffer += decoder.decode(value, { stream:true });
         let newline;
-        while ((newline = state.serialBuffer.indexOf('\\n')) >= 0) {
-          const line = state.serialBuffer.slice(0, newline).replace(/\\r/g, '').trim();
+        while ((newline = state.serialBuffer.indexOf('\n')) >= 0) {
+          const line = state.serialBuffer.slice(0, newline).replace(/\r/g, '').trim();
           state.serialBuffer = state.serialBuffer.slice(newline + 1);
           const marker = line.indexOf('@@');
           if (marker < 0) continue;
