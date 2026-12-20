@@ -217,6 +217,7 @@
     if (!port) return;
     try {
       if (state.serialReader) await state.serialReader.cancel();
+      if (state.serialReadTask) await state.serialReadTask;
       if (state.serialWriter) {
         try { state.serialWriter.releaseLock(); } catch {}
       }
@@ -239,9 +240,9 @@
 
   async function applySelectedLed() {
     const hex = $('#ledColor').value.replace('#', '');
-    const red = parseInt(hex.slice(0,2), 16);
-    const green = parseInt(hex.slice(2,4), 16);
-    const blue = parseInt(hex.slice(4,6), 16);
+    const red = Math.round(parseInt(hex.slice(0,2), 16) * 48 / 255);
+    const green = Math.round(parseInt(hex.slice(2,4), 16) * 48 / 255);
+    const blue = Math.round(parseInt(hex.slice(4,6), 16) * 48 / 255);
     const ok = await sendHardwareCommand('LED ' + state.selectedLed + ' ' + red + ' ' + green + ' ' + blue);
     if (ok) {
       const pixel = $('.led-pixel[data-led-index="' + state.selectedLed + '"] i');
