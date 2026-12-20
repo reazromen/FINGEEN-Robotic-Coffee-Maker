@@ -6,6 +6,10 @@ idf_component_register(
     INCLUDE_DIRS "."
     REQUIRES
         driver
+        freertos
+        heap
+        log
+        esp_system
         esp_psram
         spi_flash
 )
